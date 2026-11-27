@@ -16,6 +16,7 @@ frontend/out/
 # Environment & Secrets
 .env
 .env.*
+import.env
 !.env.example
 *.pem
 *.key

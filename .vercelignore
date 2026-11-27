@@ -11,6 +11,7 @@ data/
 infra/
 .env
 .env.*
+import.env
 !.env.example
 *.db
 *.sqlite*

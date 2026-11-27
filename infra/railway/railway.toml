@@ -1,8 +1,9 @@
 [build]
 builder = "NIXPACKS"
-buildCommand = "pip install -e backend"
+buildCommand = "pip install --upgrade pip && pip install -e backend"
 
 [deploy]
+preDeployCommand = "alembic -c backend/alembic.ini upgrade head"
 startCommand = "PYTHONPATH=backend:. uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port ${PORT:-8000}"
 healthcheckPath = "/api/health"
 healthcheckTimeout = 60
