@@ -70,7 +70,7 @@ export function CanonicalExplainerRepository({
             </h2>
             <p className="muted-copy">
               Facts-only explainers (≤6 bullets, 2 official links). Only human-approved
-              explainers enter the shared Agentic RAG index (Workflow 3 Direction B).
+              explainers enter the shared Agentic RAG index.
             </p>
           </div>
           <button type="button" className="btn-secondary" onClick={() => void onRefresh()}>
@@ -98,8 +98,8 @@ export function CanonicalExplainerRepository({
 
         {explainers.length === 0 ? (
           <p className="muted-copy">
-            No Canonical Explainers match the selected status. Run Workflow 1 to generate a
-            new draft explainer from Play Store reviews or ≥5×/week support signals.
+            No Canonical Explainers match the selected status. Run Weekly Product Pulse to
+            generate a new draft explainer from Play Store reviews or ≥5×/week support signals.
           </p>
         ) : (
           <ul className="card-list">

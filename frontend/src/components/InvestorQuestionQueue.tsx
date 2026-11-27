@@ -143,7 +143,7 @@ export function InvestorQuestionQueue({
   return (
     <div className="view-stack">
       <section className="panel-card" aria-labelledby="submit-question-heading">
-        <h2 id="submit-question-heading">Submit Retail Investor Question (Workflow 2)</h2>
+        <h2 id="submit-question-heading">Submit Retail Investor Question</h2>
         <form onSubmit={handleSubmitQuestion} className="stacked-form" noValidate>
           <div className="field-group">
             <label htmlFor={questionInputId}>
@@ -343,7 +343,7 @@ export function InvestorQuestionQueue({
 
                           {draft.reused_explainer_id ? (
                             <p className="reuse-banner">
-                              <strong>Workflow 3 Reuse:</strong> Answered using approved
+                              <strong>Explainer Reuse:</strong> Answered using approved
                               Canonical Explainer <code>{draft.reused_explainer_id.slice(0, 8)}</code>
                             </p>
                           ) : null}

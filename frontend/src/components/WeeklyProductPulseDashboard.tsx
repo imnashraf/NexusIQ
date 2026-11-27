@@ -96,7 +96,7 @@ export function WeeklyProductPulseDashboard({
   return (
     <div className="view-stack">
       <section className="panel-card" aria-labelledby="pulse-controls-heading">
-        <h2 id="pulse-controls-heading">Play Store Review Ingestion &amp; Pulse Trigger (Workflow 1)</h2>
+        <h2 id="pulse-controls-heading">Play Store Review Ingestion &amp; Pulse Trigger</h2>
         <form onSubmit={handleIngestCsv} className="inline-controls-form">
           <div className="field-group">
             <label htmlFor={fileInputId}>Play Store Reviews CSV</label>
@@ -129,7 +129,7 @@ export function WeeklyProductPulseDashboard({
               disabled={isBusy}
               onClick={() => void handleRunPulse()}
             >
-              {isBusy ? "Running Workflow 1…" : "Run Weekly Product Pulse"}
+              {isBusy ? "Generating Pulse…" : "Run Weekly Product Pulse"}
             </button>
           </div>
         </form>
@@ -214,7 +214,7 @@ export function WeeklyProductPulseDashboard({
 
             <section className="panel-card" aria-labelledby="actions-signals-heading">
               <h2 id="actions-signals-heading">
-                Recommended Action Ideas &amp; Workflow 3 Signals
+                Recommended Action Ideas &amp; Recurring Support Signals
               </h2>
               <ol className="numbered-list">
                 {pulse.action_ideas.map((idea) => (

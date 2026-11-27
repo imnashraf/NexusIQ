@@ -217,8 +217,8 @@ export function HumanApprovalInterface({
 
         {actions.length === 0 ? (
           <p className="muted-copy">
-            No MCP approval actions match the current filter. Run Workflow 1 in the Weekly
-            Product Pulse view to stage Google Docs and Gmail actions.
+            No MCP approval actions match the current filter. Run a Weekly Product Pulse to
+            stage Google Docs and Gmail actions.
           </p>
         ) : (
           <ul className="card-list">
