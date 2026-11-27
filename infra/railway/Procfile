@@ -1,0 +1,3 @@
+web: PYTHONPATH=backend:. uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port ${PORT:-8000}
+scheduler: PYTHONPATH=backend:. python -m app.scheduler.jobs --mode all
+release: alembic -c backend/alembic.ini upgrade head

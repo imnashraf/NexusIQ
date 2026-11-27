@@ -1,0 +1,236 @@
+# NexusIQ Official Source Allowlist & Verified 32-URL Manifest
+# Strict Rule: Only official AMC, AMFI, SEBI, and specified Groww URLs are permitted.
+# Third-party mutual fund blogs and aggregators are strictly excluded.
+
+allowed_domains:
+  - hdfcfund.com
+  - www.hdfcfund.com
+  - amfiindia.com
+  - www.amfiindia.com
+  - portal.amfiindia.com
+  - sebi.gov.in
+  - www.sebi.gov.in
+  - investor.sebi.gov.in
+  - groww.in
+  - www.groww.in
+
+official_sources:
+  # 5 primary verified HDFC Mutual Fund scheme pages (Direct Plan)
+  hdfc_schemes:
+    - id: hdfc-flexi-cap
+      scheme_name: HDFC Flexi Cap Fund
+      publisher: AMC
+      url: https://www.hdfcfund.com/explore/mutual-funds/hdfc-flexi-cap-fund/direct
+      doc_types: [scheme_page, sid, kim, factsheet]
+      verified_http_status: 200
+    - id: hdfc-mid-cap-opportunities
+      scheme_name: HDFC Mid-Cap Opportunities Fund
+      publisher: AMC
+      url: https://www.hdfcfund.com/explore/mutual-funds/hdfc-mid-cap-fund/direct
+      doc_types: [scheme_page, sid, kim, factsheet]
+      verified_http_status: 200
+    - id: hdfc-small-cap
+      scheme_name: HDFC Small Cap Fund
+      publisher: AMC
+      url: https://www.hdfcfund.com/explore/mutual-funds/hdfc-small-cap-fund/direct
+      doc_types: [scheme_page, sid, kim, factsheet]
+      verified_http_status: 200
+    - id: hdfc-nifty-50-index
+      scheme_name: HDFC Nifty 50 Index Fund
+      publisher: AMC
+      url: https://www.hdfcfund.com/explore/mutual-funds/hdfc-nifty-50-index-fund/direct
+      doc_types: [scheme_page, sid, kim, factsheet]
+      verified_http_status: 200
+    - id: hdfc-nifty-next-50-index
+      scheme_name: HDFC NIFTY Next 50 Index Fund
+      publisher: AMC
+      url: https://www.hdfcfund.com/explore/mutual-funds/hdfc-nifty-next-50-index-fund/direct
+      doc_types: [scheme_page, sid, kim, factsheet]
+      verified_http_status: 200
+
+  # 9 HDFC Regular Plan pages, statutory SID/KIM/Factsheet portals, and KYC FAQs
+  hdfc_statutory_docs:
+    - id: hdfc-flexi-cap-regular
+      scheme_name: HDFC Flexi Cap Fund
+      publisher: AMC
+      url: https://www.hdfcfund.com/explore/mutual-funds/hdfc-flexi-cap-fund/regular
+      doc_types: [scheme_page_regular]
+      verified_http_status: 200
+    - id: hdfc-mid-cap-regular
+      scheme_name: HDFC Mid-Cap Opportunities Fund
+      publisher: AMC
+      url: https://www.hdfcfund.com/explore/mutual-funds/hdfc-mid-cap-fund/regular
+      doc_types: [scheme_page_regular]
+      verified_http_status: 200
+    - id: hdfc-small-cap-regular
+      scheme_name: HDFC Small Cap Fund
+      publisher: AMC
+      url: https://www.hdfcfund.com/explore/mutual-funds/hdfc-small-cap-fund/regular
+      doc_types: [scheme_page_regular]
+      verified_http_status: 200
+    - id: hdfc-nifty-50-regular
+      scheme_name: HDFC Nifty 50 Index Fund
+      publisher: AMC
+      url: https://www.hdfcfund.com/explore/mutual-funds/hdfc-nifty-50-index-fund/regular
+      doc_types: [scheme_page_regular]
+      verified_http_status: 200
+    - id: hdfc-nifty-next-50-regular
+      scheme_name: HDFC NIFTY Next 50 Index Fund
+      publisher: AMC
+      url: https://www.hdfcfund.com/explore/mutual-funds/hdfc-nifty-next-50-index-fund/regular
+      doc_types: [scheme_page_regular]
+      verified_http_status: 200
+    - id: hdfc-sid-portal
+      name: HDFC Mutual Fund SID Downloads
+      publisher: AMC
+      url: https://www.hdfcfund.com/mutual-funds/fund-documents/sid
+      doc_types: [sid]
+      verified_http_status: 200
+    - id: hdfc-kim-portal
+      name: HDFC Mutual Fund KIM Downloads
+      publisher: AMC
+      url: https://www.hdfcfund.com/mutual-funds/fund-documents/kim
+      doc_types: [kim]
+      verified_http_status: 200
+    - id: hdfc-factsheets-portal
+      name: HDFC Mutual Fund Monthly Factsheets
+      publisher: AMC
+      url: https://www.hdfcfund.com/mutual-funds/factsheets
+      doc_types: [factsheet]
+      verified_http_status: 200
+    - id: hdfc-kyc-faqs
+      name: HDFC Mutual Fund KYC Process FAQs
+      publisher: AMC
+      url: https://www.hdfcfund.com/services/faqs/faqs-kyc-process-changes-effective-april-01-2024
+      doc_types: [kyc_faq]
+      verified_http_status: 200
+
+  # 4 AMFI official feeds and investor knowledge pages
+  amfi_sources:
+    - id: amfi-nav-all
+      name: AMFI Daily NAV All Schemes Feed
+      publisher: AMFI
+      url: https://www.amfiindia.com/spages/NAVAll.txt
+      doc_types: [nav_feed]
+      verified_http_status: 200
+    - id: amfi-nav-portal
+      name: AMFI NAV Download Portal
+      publisher: AMFI
+      url: https://www.amfiindia.com/net-asset-value/nav-download
+      doc_types: [portal]
+      verified_http_status: 200
+    - id: amfi-mutual-fund-overview
+      name: AMFI Mutual Fund Knowledge Portal
+      publisher: AMFI
+      url: https://www.amfiindia.com/mutual-fund
+      doc_types: [investor_education]
+      verified_http_status: 200
+    - id: amfi-indian-mutual
+      name: AMFI Indian Mutual Fund Industry Guide
+      publisher: AMFI
+      url: https://www.amfiindia.com/articles/indian-mutual
+      doc_types: [investor_education]
+      verified_http_status: 200
+
+  # 3 SEBI official regulatory portals & master circular
+  sebi_sources:
+    - id: sebi-mf-circulars
+      name: SEBI Mutual Funds Circulars Listing
+      publisher: SEBI
+      url: https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=1&ssid=7&smid=0
+      doc_types: [regulatory_portal]
+      verified_http_status: 200
+    - id: sebi-mf-master-circular
+      name: SEBI Master Circular for Mutual Funds
+      publisher: SEBI
+      url: https://www.sebi.gov.in/legal/master-circulars/jun-2024/master-circular-for-mutual-funds_84441.html
+      doc_types: [master_circular]
+      verified_http_status: 200
+    - id: sebi-investor-portal
+      name: SEBI Investor Education Portal
+      publisher: SEBI
+      url: https://investor.sebi.gov.in/
+      doc_types: [investor_education]
+      verified_http_status: 200
+
+  # 11 Groww official help articles & Direct Plan scheme pages
+  groww_sources:
+    - id: groww-help-mf
+      name: Groww Mutual Funds Help Center
+      publisher: Groww
+      url: https://groww.in/help/mutual-funds
+      doc_types: [help_docs]
+      verified_http_status: 200
+    - id: groww-help-mf-kyc
+      name: Groww Mutual Fund KYC Help
+      publisher: Groww
+      url: https://groww.in/help/mutual-funds/mf-kyc
+      doc_types: [help_docs]
+      verified_http_status: 200
+    - id: groww-help-mf-sip
+      name: Groww Mutual Fund SIP Help
+      publisher: Groww
+      url: https://groww.in/help/mutual-funds/mf-sip
+      doc_types: [help_docs]
+      verified_http_status: 200
+    - id: groww-help-mf-orders
+      name: Groww Mutual Fund Orders Help
+      publisher: Groww
+      url: https://groww.in/help/mutual-funds/mf-orders
+      doc_types: [help_docs]
+      verified_http_status: 200
+    - id: groww-help-mf-redemption
+      name: Groww Mutual Fund Redemption & Exit Load Help
+      publisher: Groww
+      url: https://groww.in/help/mutual-funds/mf-redemption
+      doc_types: [help_docs]
+      verified_http_status: 200
+    - id: groww-help-mf-charges
+      name: Groww Mutual Fund Charges & Zero-Commission Help
+      publisher: Groww
+      url: https://groww.in/help/mutual-funds/mf-charges
+      doc_types: [help_docs]
+      verified_http_status: 200
+    - id: groww-hdfc-flexi-cap
+      scheme_name: HDFC Flexi Cap Fund
+      publisher: Groww
+      url: https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth
+      doc_types: [groww_scheme_page]
+      verified_http_status: 200
+    - id: groww-hdfc-mid-cap
+      scheme_name: HDFC Mid-Cap Opportunities Fund
+      publisher: Groww
+      url: https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth
+      doc_types: [groww_scheme_page]
+      verified_http_status: 200
+    - id: groww-hdfc-small-cap
+      scheme_name: HDFC Small Cap Fund
+      publisher: Groww
+      url: https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth
+      doc_types: [groww_scheme_page]
+      verified_http_status: 200
+    - id: groww-hdfc-nifty-50
+      scheme_name: HDFC Nifty 50 Index Fund
+      publisher: Groww
+      url: https://groww.in/mutual-funds/hdfc-nifty-50-index-fund-direct-growth
+      doc_types: [groww_scheme_page]
+      verified_http_status: 200
+    - id: groww-hdfc-nifty-next-50
+      scheme_name: HDFC NIFTY Next 50 Index Fund
+      publisher: Groww
+      url: https://groww.in/mutual-funds/hdfc-nifty-next-50-index-fund-direct-growth
+      doc_types: [groww_scheme_page]
+      verified_http_status: 200
+
+milestone_audit:
+  milestone_1:
+    description: Knowledge-Based RAG and Verified FAQ System (5 HDFC schemes + 32 official URLs)
+    required_artifacts:
+      - Exact 5 HDFC scheme URLs (SID/KIM/scheme pages)
+      - 32 verified official URLs across hdfcfund.com, groww.in, amfiindia.com, and sebi.gov.in
+  milestone_2:
+    description: Review Intelligence and Approval-Gated Integrations
+    required_artifacts:
+      - Groww Play Store reviews CSV schema (com.nextbillion.groww)
+      - Google Docs MCP target document ID
+      - Gmail MCP draft integration credentials

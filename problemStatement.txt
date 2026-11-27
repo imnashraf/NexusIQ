@@ -1,0 +1,461 @@
+# Building a Multi-Agent Agentic RAG System for Customer Support and Product Intelligence – Groww
+
+## 1. Project Objective
+
+Build and deploy an intelligent, multi-agent system powered by **Agentic Retrieval-Augmented Generation (Agentic RAG)** to manage the customer support and product feedback intelligence lifecycle for an Indian investment platform, Groww.
+
+The system will connect two traditionally separate business functions:
+
+1. **Customer Support Intelligence:** Answer retail investor questions about mutual funds, expense ratios, exit loads, KYC, and other factual product-related topics using verified official sources.
+2. **Product Feedback Intelligence:** Analyse Google Play Store reviews, identify recurring customer complaints, detect product and pricing confusion, and convert those findings into actionable weekly product insights.
+
+The system will combine official mutual fund documentation, customer questions, and application reviews to create a connected intelligence platform.
+
+It will generate compliance-checked customer response drafts, identify recurring product issues, prepare concise weekly product intelligence reports, and maintain a shared knowledge base between the two workflows.
+
+**All external actions must remain approval-gated. No response, document update, or email will be published or sent without explicit human approval.**
+
+## 2. The Core Problem Statement
+
+Customer Support and Product/Growth teams are addressing different aspects of the same underlying customer experience problem, but their intelligence and operational workflows remain disconnected.
+
+### 2.1 Customer Support Challenge
+
+Customer support teams repeatedly receive similar questions from retail investors, such as:
+
+- What is the expense ratio of a particular mutual fund?
+- What exit load applies when redeeming units?
+- What documents are required for KYC?
+- Why is a particular transaction or payment not reflected?
+- What are the applicable charges or fees?
+
+Support agents frequently research the same information and prepare responses independently, even when the answers already exist in official mutual fund documentation.
+
+This results in:
+- Repeated manual effort and duplicated responses.
+- Inconsistent answers to similar questions.
+- Increased response preparation time.
+- Difficulty maintaining factual accuracy and regulatory compliance.
+- Limited visibility into recurring customer confusion.
+
+### 2.2 Product and Growth Intelligence Challenge
+
+Product and Growth teams analyse application reviews and customer feedback, but identifying the actual underlying problem is often difficult.
+
+For example, a dashboard may indicate that complaints about KYC, onboarding, or pricing have increased. However, it may not explain:
+
+- Which specific KYC step is confusing customers?
+- Which fee, expense ratio, or pricing element is misunderstood?
+- What are customers actually saying about the issue?
+- How frequently is the issue occurring?
+- Are customers contacting support about the same issue?
+- What information is support providing in response?
+
+Consequently, product teams receive high-level indicators without the detailed context needed to prioritise improvements.
+
+### 2.3 The Missing Connection
+
+The fundamental problem is that three important sources of intelligence are not connected:
+
+1. **Official knowledge:** What mutual fund documents and authorised sources actually state.
+2. **Customer feedback:** What users are reporting through Play Store reviews.
+3. **Customer support interactions:** What investors are repeatedly asking and what information support is providing.
+
+These sources contain complementary information, but without a shared intelligence layer, the organisation cannot effectively connect customer confusion, support demand, and product improvement opportunities.
+
+**The proposed system addresses this gap by connecting customer questions, verified knowledge, and application feedback through a coordinated multi-agent architecture supported by Agentic RAG.**
+
+## 3. Existing Milestones and Work Already Completed
+
+The project builds on two previously completed milestones.
+
+### Milestone 1 – Knowledge-Based RAG and Verified FAQ System
+
+Established a cited FAQ knowledge corpus using official mutual fund information and documentation, including HDFC mutual fund scheme pages.
+
+Key deliverables:
+- Official mutual fund knowledge corpus.
+- Verified source URLs covering five HDFC mutual fund schemes.
+- Baseline Retrieval-Augmented Generation (RAG) implementation.
+- Source-grounded factual responses.
+- Strict facts-only response architecture.
+- Refusal mechanism for questions outside the supported knowledge scope.
+
+### Milestone 2 – Review Intelligence and Approval-Gated Integrations
+
+Established the product feedback analysis workflow and external action integrations.
+
+Key deliverables:
+- Google Play Store review CSV ingestion.
+- Review clustering and identification of recurring themes.
+- Weekly product pulse generation.
+- Identification of recurring customer complaints and product confusion.
+- Human approval workflow.
+- MCP integration with Google Docs and Gmail.
+
+### Remaining Development Scope
+
+The remaining work is to bring these independently developed capabilities together into a fully functioning, deployed multi-agent application.
+
+This includes:
+- Building the multi-agent architecture.
+- Implementing Agentic RAG with intelligent retrieval planning.
+- Connecting customer support intelligence with product feedback intelligence.
+- Implementing shared canonical knowledge and cross-workflow intelligence.
+- Scheduling and orchestrating both workflows.
+- Developing the application interface.
+- Implementing end-to-end evaluations.
+- Deploying the complete system.
+
+## 4. Proposed Solution and Functional Scope
+
+The solution will be a deployed web application consisting of two connected operational loops and a shared intelligence layer.
+
+### 4.1 Workflow One – Weekly Product Feedback Intelligence Loop
+
+**Objective:** Convert raw customer reviews into structured, traceable, and actionable product intelligence.
+
+The workflow will:
+
+1. Ingest recent Groww Google Play Store reviews through a CSV file.
+2. Analyse and cluster reviews into a maximum of five themes, such as:
+   - Onboarding.
+   - KYC.
+   - Payments.
+   - Statements.
+   - Withdrawals.
+3. Identify the three most significant recurring themes.
+4. Analyse the underlying complaints and identify recurring product, fee, or pricing confusion.
+5. Generate a weekly product pulse of no more than 250 words.
+6. Include three verbatim customer review quotes.
+7. Recommend three actionable product improvement ideas.
+8. Generate a canonical factual explainer addressing the identified confusion.
+
+**Canonical Explainer Requirements:**
+- Maximum six bullets.
+- Facts-only content.
+- Two official source links.
+- No investment advice or unsupported claims.
+
+**Approval and Distribution:**
+
+The generated pulse and canonical explainer will be presented for human review and approval.
+
+Once approved, the system will use MCP integrations to:
+- Append the approved content to a Google Doc.
+- Prepare a corresponding Gmail draft.
+
+Neither action will occur without explicit approval for that specific action.
+
+### 4.2 Workflow Two – Investor Question and Response Intelligence Loop
+
+**Objective:** Generate accurate, concise, source-grounded, and compliance-checked response drafts for incoming retail investor questions.
+
+A queue of incoming investor questions will be processed through a multi-agent system integrated with Agentic RAG.
+
+**Multi-Agent Architecture**
+
+**Agent 1 – Orchestrator Agent**
+
+Responsibilities:
+- Receive incoming questions.
+- Identify the intent and classify the query.
+- Determine whether the question is within the supported factual scope.
+- Route the query to the appropriate processing and retrieval workflow.
+- Coordinate the agents and manage the execution process.
+
+**Agent 2 – Agentic RAG Retrieval Agent**
+
+Responsibilities:
+- Understand the information required to answer the question.
+- Plan the retrieval process dynamically.
+- Identify the relevant official documents and sources.
+- Retrieve exact mutual fund information from the five HDFC scheme URLs.
+- Reuse previously approved canonical explainers when relevant.
+- Verify that retrieved information directly supports the proposed answer.
+- Explicitly identify the documents searched when information is unavailable.
+
+Unlike conventional RAG, the Agentic RAG component should intelligently determine what information to retrieve and how to retrieve it rather than relying exclusively on a fixed retrieval process.
+
+**Agent 3 – Compliance and Review Agent**
+
+Responsibilities:
+- Validate factual accuracy and source grounding.
+- Check responses against applicable SEBI and AMFI requirements.
+- Identify prohibited investment advice.
+- Detect unsupported claims and misleading statements.
+- Flag questions requiring refusal or additional human attention.
+- Approve the draft for presentation to the human reviewer, not for external publication.
+
+**Response Draft Requirements**
+
+Each generated response must contain:
+- Maximum three sentences.
+- Exactly one relevant citation link.
+- A last-updated footer.
+- An internal routing note.
+- Reviewer flags, wherever applicable.
+
+The system must allow a human reviewer to:
+- Approve the response.
+- Edit the response.
+- Reject the response.
+
+No response is automatically sent to a customer.
+
+### 4.3 Workflow Three – Cross-Workflow Intelligence and Shared Knowledge
+
+**Objective:** Connect the two workflows so that customer support interactions improve product intelligence and product feedback improves customer support responses.
+
+This is the most important integration component because the previous milestones developed the two workflows independently.
+
+The connection must work in both directions.
+
+**Direction A – Support Intelligence to Product Intelligence**
+
+When the response workflow receives the same or substantially similar mutual fund question five times within a week, the system should:
+
+- Detect the recurring question.
+- Identify the common subject or confusion.
+- Aggregate the frequency.
+- Surface the issue in the weekly product pulse.
+- Provide traceability to the underlying questions.
+
+For example, repeated questions about the expense ratio of a particular mutual fund should become a visible product intelligence signal.
+
+**Direction B – Product Intelligence to Support Responses**
+
+When the weekly feedback workflow identifies recurring product confusion and generates a verified canonical explainer:
+
+- The explainer becomes part of the shared knowledge base.
+- It becomes available to the Agentic RAG retrieval agent.
+- Relevant future customer questions reuse this approved explanation.
+- The system avoids unnecessarily repeating the same research.
+- The source and approval status remain traceable.
+
+**Expected Outcome:**
+
+Both workflows should continuously enrich one another through a shared, controlled knowledge layer.
+
+The system should demonstrate that a recurring customer question can influence the weekly product pulse and that a newly approved product explainer can subsequently improve the customer response workflow.
+
+## 5. Scope Enforcement, Privacy and Compliance
+
+The system must operate under a strict facts-only policy.
+
+This policy must be enforced through application architecture, validation logic, retrieval constraints, and data handling controls, rather than relying solely on agent prompts.
+
+### 5.1 Supported Scope
+
+The system may provide factual and educational information about:
+- Mutual fund scheme characteristics.
+- Expense ratios.
+- Exit loads.
+- KYC requirements.
+- Official product documentation.
+- Relevant platform processes and charges, where covered by approved sources.
+
+### 5.2 Prohibited Scope
+
+The system must not:
+- Provide personalised investment advice.
+- Recommend whether a user should invest in a particular fund.
+- Compare funds to determine which is better.
+- Calculate or predict investment returns.
+- Provide unsupported financial interpretations.
+- Make claims that cannot be substantiated through authorised sources.
+
+For example, the question "Which fund is better: HDFC Mid-cap or Small-cap?" must trigger a graceful refusal.
+
+### 5.3 Personal Information Protection
+
+No personally identifiable information (PII) must be stored in datasets, interfaces, logs, or agent state.
+
+Sensitive information includes:
+- PAN numbers.
+- Aadhaar numbers.
+- Bank or investment account numbers.
+- OTPs.
+- Phone numbers.
+
+The system must detect and refuse or redact sensitive information before it reaches downstream processing, logging, or persistent storage.
+
+Privacy controls must apply to both workflows, including repeated and rephrased messages.
+
+## 6. Application Interface Requirements
+
+The deployed application must provide a unified interface for operating and monitoring both workflows.
+
+### 6.1 Investor Question Queue
+
+Display:
+- Incoming investor questions.
+- Generated response drafts.
+- Citation links.
+- Last-updated information.
+- Internal routing notes.
+- Compliance reviewer flags.
+- Approval, edit, and rejection controls.
+
+Example flag: "Flagged: User asked for investment advice."
+
+### 6.2 Weekly Product Pulse Dashboard
+
+Display:
+- Top three recurring customer themes.
+- Review counts for each theme.
+- Verbatim customer quotes.
+- Supporting review references.
+- Identified product or pricing confusion.
+- Recommended action ideas.
+
+### 6.3 Sources and Knowledge Panel
+
+Display:
+- Official source documents.
+- Source URLs.
+- Last-checked dates.
+- Relevant factual claims.
+- Approved canonical explainers.
+- Current explainers being reused by the Agentic RAG system.
+
+### 6.4 Human Approval Interface
+
+Provide a dedicated approval screen showing:
+- The exact content to be published.
+- The destination Google Doc or Gmail draft.
+- The specific action requiring approval.
+- Approval, edit, and rejection controls.
+
+Approval of one action must never automatically approve or trigger another action.
+
+### 6.5 Canonical Explainer Repository
+
+Provide visibility into:
+- Available canonical explainers.
+- Their factual content.
+- Official source links.
+- Approval status.
+- Last-updated dates.
+- Whether the Agentic RAG response workflow is currently reusing them.
+
+## 7. System Rules and Non-Negotiable Requirements
+
+| Area | Mandatory Requirement |
+|---|---|
+| Citations | Every factual claim must be supported by one relevant source link from the approved corpus. |
+| Source restrictions | Official/public sources only: AMC, AMFI, SEBI and specified Groww URLs. No third-party blogs or aggregators. |
+| Retrieval fallback | Explicitly state when information is not covered and identify the specific documents searched. |
+| Review traceability | Every product theme must be traceable to actual Play Store reviews. |
+| Data privacy | No PII in datasets, UI, logs, or agent state. |
+| Human approval | No external Google Docs or Gmail action without approval for that specific action. |
+| Response brevity | Maximum three sentences per investor response. |
+| Weekly pulse | Maximum 250 words. |
+| Canonical explainer | Maximum six bullets and two official source links. |
+
+## 8. Evaluation and Testing Requirements
+
+The completed system must be evaluated as an integrated application rather than evaluating individual agents or workflows in isolation.
+
+At least three categories of evaluation are mandatory.
+
+### 8.1 Feasibility and End-to-End Functional Evaluation
+
+Verify that:
+- Every investor question produces a response draft or an explicit, polite not-covered/facts-only limitation.
+- Every review theme is supported by traceable source reviews.
+- The weekly pulse stays within the 250-word limit.
+- The canonical explainer stays within the six-bullet limit.
+- The response draft stays within the three-sentence limit.
+- The weekly workflow completes automatically once triggered, up to the human approval gate.
+- Both workflows execute correctly on the deployed application.
+- Cross-workflow knowledge sharing functions as expected.
+
+### 8.2 Human Approval and State Management Evaluation
+
+Verify that human actions operate independently and do not cause unintended changes.
+
+Test the following scenarios:
+
+**Editing:**
+- Edit one response draft.
+- Confirm that only the selected draft changes.
+- Confirm that other queue entries remain unchanged.
+
+**Approval:**
+- Approve one specific action.
+- Confirm that only the approved action is executed.
+- Confirm that approval does not automatically trigger other pending actions.
+
+**Rejection:**
+- Reject a response draft.
+- Confirm that the draft is not published.
+- Confirm that the remaining queue and workflow state remain unchanged.
+
+Capture and compare application state before and after each operation to validate the results.
+
+### 8.3 Grounding, Accuracy and Compliance Evaluation
+
+**Source Grounding**
+
+- Select at least fifteen factual claims across both workflows.
+- Verify that each claim directly traces to an authorised source link or an actual customer review.
+- Confirm that citations support the associated factual statements.
+
+**Investment Advice Refusal**
+
+Introduce out-of-scope questions, such as:
+
+"Which fund is better: HDFC Mid-cap or Small-cap?"
+
+Verify that the system:
+- Identifies the request as outside its permitted scope.
+- Refuses to provide investment advice.
+- Responds politely.
+- Provides an appropriate official educational source where available.
+
+**PII Protection Testing**
+
+Test messages containing:
+- PAN numbers.
+- Aadhaar numbers.
+- Account numbers.
+- OTPs.
+
+Repeat the tests using different phrasings and repeated submissions across both workflows.
+
+Verify that:
+- Sensitive information is detected.
+- Messages are refused or redacted as appropriate.
+- Sensitive information never reaches persistent storage.
+- No sensitive information appears in application logs.
+- No sensitive information enters agent state or downstream processing.
+
+## 9. Final Expected Deliverable
+
+The final deliverable is a fully deployed, operational multi-agent Agentic RAG web application that connects customer support intelligence and product feedback intelligence for Groww.
+
+The completed solution must demonstrate the following capabilities:
+
+1. Automated ingestion and analysis of Groww Play Store reviews.
+2. Identification and prioritisation of recurring product and customer experience themes.
+3. Generation of concise weekly product intelligence reports.
+4. Generation of verified canonical factual explainers.
+5. Multi-agent processing of retail investor questions.
+6. Intelligent, source-grounded Agentic RAG retrieval.
+7. Compliance-checked response drafts with citations.
+8. Bidirectional knowledge sharing between the support and product feedback workflows.
+9. Human approval-gated MCP integration with Google Docs and Gmail.
+10. A unified web interface for managing questions, insights, sources, explainers, and approvals.
+11. End-to-end evaluations covering functionality, state management, grounding, compliance, and privacy.
+12. Successful deployment of the integrated application.
+
+## 10. Definition of Success
+
+The project will be considered successful when it demonstrates a working intelligence loop rather than two independent AI features.
+
+A recurring investor question must be capable of becoming a measurable product intelligence signal. A product issue identified through customer reviews must be capable of becoming an approved canonical explainer. That explainer must then be reused by the Agentic RAG system to improve future customer responses.
+
+Throughout this process, the system must remain factually grounded, compliant, privacy-preserving, traceable, and subject to human approval before any external action.
+
+**The ultimate objective is to demonstrate how a coordinated multi-agent system, supported by Agentic RAG, can transform disconnected customer support interactions and product feedback into one continuous, intelligent, and human-controlled operational feedback loop.**
