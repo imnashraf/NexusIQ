@@ -98,3 +98,21 @@ def test_managed_infra_artifacts_exist_without_docker_dependencies() -> None:
     summary = health_resp.json()["allowlist_summary"]
     assert summary["hdfc_schemes_count"] == 5
     assert summary["total_official_urls_count"] == 32
+
+
+def test_vercel_entrypoint_and_flexible_cors_parsing(monkeypatch: pytest.MonkeyPatch) -> None:
+    from api.index import app as vercel_app
+    from app.config import Settings
+
+    monkeypatch.setenv(
+        "CORS_ORIGINS", "https://frontend-xi-three-87.vercel.app,http://localhost:3000"
+    )
+    parsed_settings = Settings()
+    assert parsed_settings.CORS_ORIGINS == [
+        "https://frontend-xi-three-87.vercel.app",
+        "http://localhost:3000",
+    ]
+
+    resp = TestClient(vercel_app).get("/api/health")
+    assert resp.status_code == 200
+    assert resp.json()["status"] == "ok"
