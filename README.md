@@ -2,6 +2,12 @@
 
 > **Objective:** Unify retail investor support (Workflow 2) and weekly Google Play Store product intelligence (Workflow 1) over a shared canonical knowledge layer (Workflow 3), enforced by deterministic zero-PII guardrails, official-source allowlisting, and single-action human approval gates for Google Docs & Gmail MCP.
 
+### Live Deployment & Evaluation Deliverables
+- **Deployed Web UI (Railway Next.js):** https://nexusiq-frontend-production.up.railway.app
+- **Deployed Backend API (Railway FastAPI + Supabase pgvector):** https://nexusiq-backend-production-e915994d.up.railway.app/api/health
+- **Evaluations Report (Golden Dataset, Adversarial Tests & Scores):** [EVALS_REPORT.md](EVALS_REPORT.md)
+- **Official Source Manifest (32 URLs):** [Verified Official Source Manifest](#verified-official-source-manifest-32-official-urls)
+
 ---
 
 ## Architecture Overview
