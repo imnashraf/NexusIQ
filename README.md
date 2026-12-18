@@ -4,7 +4,7 @@
 
 ### Live Deployment & Evaluation Deliverables
 - **Deployed Web UI (Railway Next.js):** https://nexusiq-frontend-production.up.railway.app
-- **Deployed Backend API (Railway FastAPI + Supabase pgvector):** https://nexusiq-backend-production-e915994d.up.railway.app/api/health
+- **Deployed Backend API (Railway FastAPI + Railway pgvector):** https://nexusiq-backend-production-e915994d.up.railway.app/api/health
 - **Evaluations Report (Golden Dataset, Adversarial Tests & Scores):** [EVALS_REPORT.md](EVALS_REPORT.md)
 - **Official Source Manifest (32 URLs):** [Verified Official Source Manifest](#verified-official-source-manifest-32-official-urls)
 

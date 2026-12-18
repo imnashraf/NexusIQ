@@ -16,7 +16,7 @@
 | **Section 8.3 — Grounding, Advice Refusal & PII Audit** (`evals/test_grounding_compliance.py`) | 15/15 claim grounding audit, 8 advice/injection refusals, 12 WF2 + 3 WF1 adversarial PII probes, 2 safe controls, full DB/log scan | **3 / 3** (`5A, 5B, 5C`) | **100.0%** | `0.511s` |
 | **Total Section 8 E2E Suite** (`evals/`) | All mandatory Section 8 test modules | **8 / 8** | **100.0%** | `2.080s` |
 
-### Live Cloud & Model Evaluation (`Groq openai/gpt-oss-120b` + `Railway` + `Supabase pgvector`)
+### Live Cloud & Model Evaluation (`Groq openai/gpt-oss-120b` + `Railway` + `Railway pgvector`)
 
 | Live Check (`nexusiq-backend-production-e915994d.up.railway.app`) | Observed Result | Pass |
 |---|---|---|
